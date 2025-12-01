@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+  <meta charset="UTF-8" />
+  <title>MyShop - Google Login</title>
+  <link rel="stylesheet" href="/style.css" />
+</head>
+
+<body>
+
+  <header class="navbar">
+    <div class="logo">
+      <a href="/">MyShop</a>
+    </div>
+
+    <nav class="nav-right">
+      <% if (user && user.profile) { %>
+      <div class="user-info">
+        <% if (user.profile.photos && user.profile.photos.length > 0) { %>
+        <img src="<%= user.profile.photos[0].value %>" alt="avatar" class="avatar" />
+        <% } %>
+        <span class="username"><%= user.profile.displayName %>님</span>
+        <a href="/profile" class="btn btn-profile">내 프로필</a>
+        <a href="/logout" class="btn btn-logout">로그아웃</a>
+      </div>
+      <% } else { %>
+      <a href="/auth/google" class="btn btn-login">Google로 로그인</a>
+      <% } %>
+    </nav>
+  </header>
+
+
+  <section class="banner">
+    <img src="/images/banner.jpg" alt="메인 배너" class="banner-img" />
+    <div class="banner-text">
+      <h1>Welcome to Our Class</h1>
+      <p>Close : December 9, 2025 at 4:30 PM</p>
+    </div>
+  </section>
+
+  <main class="container">
+
+    <section class="products">
+      <h2>🔥 인천대학교 굿즈</h2>
+
+      <div class="product-grid">
+
+        <div class="product-card">
+          <img src="/images/product1.jpg" alt="신발" class="product-img" />
+          <h3>트렌디 스니커즈</h3>
+          <p>어떤 룩에도 잘 어울리는 인기 상품</p>
+        </div>
+
+
+        <div class="product-card">
+          <img src="/images/product2.jpeg" alt="헤드폰" class="product-img" />
+          <h3>프리미엄 헤드폰</h3>
+          <p>몰입감 넘치는 사운드</p>
+        </div>
+
+
+        <div class="product-card">
+          <img src="/images/product3.jpg" alt="세련된 가방" class="product-img" />
+          <h3>클래식 백팩</h3>
+          <p>가볍고 튼튼한 데일리 백팩</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="login-info">
+      <% if (user && user.profile) { %>
+      <p>이미 <strong><%= user.profile.displayName %></strong>님으로 로그인되어 있습니다.</p>
+      <p><a href="/profile">내 프로필 보기</a></p>
+      <% } else { %>
+      <p>우측 상단의 <strong>Google로 로그인</strong> 버튼을 눌러 로그인하세요.</p>
+      <% } %>
+    </section>
+  </main>
+</body>
+
+</html>

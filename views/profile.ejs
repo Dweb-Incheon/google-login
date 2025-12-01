@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+  <meta charset="UTF-8" />
+  <title>내 프로필 - MyShop</title>
+  <link rel="stylesheet" href="/style.css" />
+</head>
+
+<body>
+
+  <header class="navbar">
+    <div class="logo">
+      <a href="/">MyShop</a>
+    </div>
+
+    <nav class="nav-right">
+      <% if (user && user.profile) { %>
+      <div class="user-info">
+        <% if (user.profile.photos && user.profile.photos.length > 0) { %>
+        <img src="<%= user.profile.photos[0].value %>" alt="avatar" class="avatar" />
+        <% } %>
+        <span class="username"><%= user.profile.displayName %>님</span>
+
+
+        <a href="/logout" class="btn btn-logout">로그아웃</a>
+      </div>
+      <% } else { %>
+      <a href="/auth/google" class="btn btn-login">Google로 로그인</a>
+      <% } %>
+    </nav>
+  </header>
+
+
+  <main class="container">
+    <h1>내 프로필</h1>
+
+    <div class="profile-card">
+      <% if (user.profile.photos && user.profile.photos.length > 0) { %>
+      <img src="<%= user.profile.photos[0].value %>" alt="avatar" class="avatar-large" />
+      <% } %>
+
+      <h2><%= user.profile.displayName %></h2>
+
+      <p><strong>Google ID:</strong> <%= user.profile.id %></p>
+
+      <p><strong>이메일:</strong>
+        <%= user.profile.emails && user.profile.emails[0]
+              ? user.profile.emails[0].value
+              : "이메일 정보 없음" %>
+      </p>
+    </div>
+
+    <p><a href="/">메인으로 돌아가기</a></p>
+  </main>
+</body>
+
+</html>
